@@ -56,7 +56,7 @@ Akses dijaga oleh `firestore.rules` di server, bukan oleh tampilan website.
 | Berkas | Isi |
 |---|---|
 | `index.html` | Kerangka halaman |
-| `style.css` | Tampilan. Tiga pilihan palet ada di baris paling atas |
+| `style.css` | Tampilan. Warna palet (biru langit) ada di baris paling atas |
 | `vendor/inter.woff2` | Font Inter, lisensi SIL OFL 1.1 (`vendor/LICENSE-inter.txt`) |
 | `app.js` | Menu, formulir, dan laporan |
 | `peta.js` | Peta, GPS, dan pemilih titik lokasi |

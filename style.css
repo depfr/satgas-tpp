@@ -1,9 +1,7 @@
 @font-face{font-family:Inter;src:url(vendor/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 /* Palet: ganti warna di bagian ini untuk mengubah tampilan seluruh website. */
-:root,[data-palet=biru]{--pri:#1b5fc1;--prih:#134a9a;--soft:#e8f0fb;--bg:#f4f7fc;--line:#d7e0ec;--acc:#f2b233;--warn:#b42318}
-[data-palet=toska]{--pri:#0b6e66;--prih:#07534d;--soft:#e1f2ef;--bg:#f3f9f7;--line:#cfe2de;--acc:#f2b233;--warn:#b42318}
-[data-palet=merah]{--pri:#b01f2e;--prih:#8a1522;--soft:#fbeaeb;--bg:#faf8f7;--line:#e6dedb;--acc:#e8b04a;--warn:#8a4b00}
-:root,[data-palet]{--ink:#16202c;--mut:#526071;--card:#fff;--pan:var(--soft);--link:var(--pri);--onbtn:#fff;
+:root{--pri:#1b5fc1;--prih:#134a9a;--soft:#e8f0fb;--bg:#f4f7fc;--line:#d7e0ec;--acc:#f2b233;--warn:#b42318}
+:root{--ink:#16202c;--mut:#526071;--card:#fff;--pan:var(--soft);--link:var(--pri);--onbtn:#fff;
 /* Status kegiatan sama di semua palet */
 --s1:#7a8694;--s2:#c77700;--s3:#2f6fde;--s4:#1a8a5c;--s5:#6b4fc9;--ok:#1a8a5c;
 /* Gambar halaman login */
