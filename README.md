@@ -46,7 +46,7 @@ Akses dijaga oleh `firestore.rules` di server, bukan oleh tampilan website.
 | Berkas | Isi |
 |---|---|
 | `index.html` | Kerangka halaman |
-| `style.css` | Tampilan |
+| `style.css` | Tampilan. Lima warna palet ada di baris paling atas |
 | `app.js` | Menu, formulir, dan laporan |
 | `store.js` | Penyimpanan di perangkat, cadangan, dan penggabungan data |
 | `session.js` | Login, persetujuan akun, dan database bersama |

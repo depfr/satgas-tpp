@@ -6,11 +6,26 @@
 <meta name="description" content="Papan kerja tim satgas: jadwal, notulensi, dokumentasi, tugas, dan aspirasi warga.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="style.css">
-</head><body>
-<header><div class="w"><div class="row sb"><div><h1 id="nm">Pantau satgas penatar</h1><p id="sub">Jadwal, notulensi, dokumentasi, dan tindak lanjut tim</p></div>
-<button class="b" data-w data-new="kegiatan" style="border-color:transparent">Tambah kegiatan</button></div>
-<div id="who" hidden><span id="uid"></span><button data-out>Keluar</button></div>
-<nav id="nav" aria-label="Bagian"></nav></div></header>
+</head><body class="home">
+<header><div class="hero"><svg class="scene" viewBox="0 0 1200 320" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2=".55"><stop offset=".3" stop-color="var(--main)"/><stop offset="1" stop-color="var(--dusk)"/></linearGradient>
+<pattern id="kw" width="56" height="56" patternUnits="userSpaceOnUse"><g fill="none" stroke="var(--gold)" stroke-width="1.6"><ellipse cx="14" cy="14" rx="7" ry="15" transform="rotate(45 14 14)"/><ellipse cx="42" cy="14" rx="7" ry="15" transform="rotate(-45 42 14)"/><ellipse cx="14" cy="42" rx="7" ry="15" transform="rotate(-45 14 42)"/><ellipse cx="42" cy="42" rx="7" ry="15" transform="rotate(45 42 42)"/></g><g fill="var(--gold)"><circle cx="28" cy="28" r="2.4"/><circle r="2.4"/><circle cx="56" r="2.4"/><circle cy="56" r="2.4"/><circle cx="56" cy="56" r="2.4"/></g></pattern>
+<linearGradient id="fd"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#000"/></linearGradient><mask id="mk"><rect width="1200" height="320" fill="url(#fd)"/></mask></defs>
+<rect width="1200" height="320" fill="url(#sky)"/><rect width="1200" height="320" fill="url(#kw)" opacity=".2" mask="url(#mk)"/>
+<circle cx="780" cy="128" r="104" fill="var(--gold)" opacity=".22"/><circle cx="780" cy="128" r="72" fill="var(--gold)"/>
+<path d="M470 320L640 150q22-22 44-2l62 70 40-34 420 136z" fill="var(--h1)"/><path d="M640 150q22-22 44-2l62 70-34-10-22 14-20-26-18 20-34 8z" fill="var(--h0)"/>
+<path d="M560 320c120-110 190-60 270-86 90-30 160-104 260-88 60 10 80 30 110 44v130z" fill="var(--h2)"/><path d="M420 320C510 276 680 254 890 280V320z" fill="var(--h3)"/><path d="M330 320C420 294 590 272 800 298V320z" fill="var(--h4)"/>
+<path d="M700 320c70-52 160-56 500-54v54z" fill="var(--deep)"/>
+<path d="M800 160h372v92H800z" fill="var(--gold)"/><path d="M800 160h372v26H800z" fill="var(--deep)" opacity=".35"/>
+<g transform="translate(838 250) scale(0.8)" fill="var(--deep)"><circle cy="-31" r="8.5"/><path d="M-19 0c0-9 5-9 7-13 1-6 5-8 12-8s11 2 12 8c2 4 7 4 7 13z"/></g><g transform="translate(874 250) scale(0.8)" fill="var(--deep)"><circle cy="-31" r="8.5"/><path d="M-19 0c0-9 5-9 7-13 1-6 5-8 12-8s11 2 12 8c2 4 7 4 7 13z"/></g><g transform="translate(910 250) scale(0.8)" fill="var(--deep)"><circle cy="-31" r="8.5"/><path d="M-19 0c0-9 5-9 7-13 1-6 5-8 12-8s11 2 12 8c2 4 7 4 7 13z"/></g><g transform="translate(946 250) scale(0.8)" fill="var(--deep)"><circle cy="-31" r="8.5"/><path d="M-19 0c0-9 5-9 7-13 1-6 5-8 12-8s11 2 12 8c2 4 7 4 7 13z"/></g><g transform="translate(1034 250) scale(0.8)" fill="var(--deep)"><circle cy="-31" r="8.5"/><path d="M-19 0c0-9 5-9 7-13 1-6 5-8 12-8s11 2 12 8c2 4 7 4 7 13z"/></g><g transform="translate(1070 250) scale(0.8)" fill="var(--deep)"><circle cy="-31" r="8.5"/><path d="M-19 0c0-9 5-9 7-13 1-6 5-8 12-8s11 2 12 8c2 4 7 4 7 13z"/></g><g transform="translate(1106 250) scale(0.8)" fill="var(--deep)"><circle cy="-31" r="8.5"/><path d="M-19 0c0-9 5-9 7-13 1-6 5-8 12-8s11 2 12 8c2 4 7 4 7 13z"/></g><g transform="translate(990 250)" fill="var(--deep)"><circle cy="-62" r="8"/><path d="M-11 0v-38c0-9 4-13 11-13 5 0 8 2 10 6l17-11 4 6-20 16V0z"/></g>
+<path d="M804 160h9v94h-9zM918 160h9v94h-9zM1045 160h9v94h-9zM1159 160h9v94h-9zM788 250h396v12H788z" fill="var(--deep)"/>
+<path d="M768 166c60-8 92-22 116-44l18-52h168l18 52c24 22 56 36 116 44z" fill="var(--deep)"/><path d="M902 70h168l5 14H897z" fill="var(--roof)"/><path d="M884 122h204l10 9H874z" fill="var(--roof)"/><path d="M896 70q4-12-6-18 14 0 20 12h152q6-12 20-12-10 6-6 18z" fill="var(--deep)"/>
+<path d="M738 268q6 -64 2 -128" fill="none" stroke="var(--deep)" stroke-width="5" stroke-linecap="round"/><path d="M740 140Q715 110 694 150Q717 130 740 140" fill="var(--deep)"/><path d="M740 140Q719 106 702 124Q721 128 740 140" fill="var(--deep)"/><path d="M740 140Q732 118 726 104Q733 132 740 140" fill="var(--deep)"/><path d="M740 140Q751 120 760 104Q750 133 740 140" fill="var(--deep)"/><path d="M740 140Q763 108 782 128Q761 129 740 140" fill="var(--deep)"/><path d="M740 140Q765 114 786 154Q763 131 740 140" fill="var(--deep)"/><path d="M704 280q-6 -46 -2 -92" fill="none" stroke="var(--deep)" stroke-width="5" stroke-linecap="round"/><path d="M702 188Q677 158 656 198Q679 178 702 188" fill="var(--deep)"/><path d="M702 188Q681 154 664 172Q683 176 702 188" fill="var(--deep)"/><path d="M702 188Q694 166 688 152Q695 180 702 188" fill="var(--deep)"/><path d="M702 188Q713 168 722 152Q712 181 702 188" fill="var(--deep)"/><path d="M702 188Q725 156 744 176Q723 177 702 188" fill="var(--deep)"/><path d="M702 188Q727 162 748 202Q725 179 702 188" fill="var(--deep)"/>
+</svg>
+<div class="w"><h1 id="nm">Pantau satgas penatar</h1><p id="sub">Jadwal, notulensi, dokumentasi, dan tindak lanjut tim</p>
+<button class="b g" data-w data-new="kegiatan">Tambah kegiatan</button>
+<div id="who" hidden><span id="uid"></span><button data-out>Keluar</button></div></div></div>
+<div class="nb"><div class="w"><nav id="nav" aria-label="Bagian"></nav></div></div></header>
 <div class="w"><p id="note" role="status">Memuat data tim…</p>
 <section id="auth" aria-label="Login anggota" hidden></section>
 <main><div id="tools" hidden><input id="q" type="search" placeholder="Cari" aria-label="Cari"><select id="flt" aria-label="Saring status"></select></div><div id="v"></div></main></div>
