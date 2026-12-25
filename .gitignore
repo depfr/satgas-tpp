@@ -1,0 +1,5 @@
+*.csv
+cadangan-satgas-*
+foto/
+uploads/
+.DS_Store
