@@ -10,8 +10,8 @@ Tidak perlu instalasi atau proses build. Unduh folder ini, lalu buka `index.html
 
 Website berjalan dalam dua mode, tergantung isi `config.js`:
 
-- **Tanpa Firebase** (`null`, bawaan): tidak ada login. Data tersimpan di browser perangkat masing-masing dan bisa disatukan lewat berkas cadangan di menu **Laporan**.
-- **Dengan Firebase**: anggota harus login dan catatan tersimpan di database bersama. Foto dan PDF tetap di perangkat yang mengunggahnya.
+- **Tanpa Firebase** (`config.js` berisi `null`): tidak ada login. Data tersimpan di browser perangkat masing-masing dan bisa disatukan lewat berkas cadangan di menu **Laporan**.
+- **Dengan Firebase** (keadaan sekarang): anggota harus login dan catatan tersimpan di database bersama. Foto dan PDF tetap di perangkat yang mengunggahnya.
 
 Browser bisa menghapus data perangkat jika situs lama tidak dibuka, jadi unduh cadangan secara rutin.
 
