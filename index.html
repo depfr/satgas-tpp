@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <title>Pantau satgas penatar</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="description" content="Papan kerja tim satgas: jadwal, notulensi, dokumentasi, tugas, dan aspirasi warga.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://tile.openstreetmap.org https://tiles.maps.eox.at https://*.tile.opentopomap.org https://*.tile.openstreetmap.fr; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="style.css">
 </head><body class="home locked">
 <header><div class="hero"><svg class="scene" viewBox="0 0 1200 320" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
@@ -33,6 +33,7 @@
 <div class="w"><p id="note" role="status">Memuat data tim…</p>
 <section id="auth" aria-label="Login anggota" hidden></section>
 <main><div id="tools" hidden><input id="q" type="search" placeholder="Cari" aria-label="Cari"><select id="flt" aria-label="Saring status"></select></div><div id="v"></div></main></div>
+<nav id="bar" aria-label="Menu utama"></nav>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><form id="fm"></form></dialog>
 <div id="toast" role="status" hidden></div>
 <input id="up" type="file" accept="image/*,application/pdf" multiple hidden>
@@ -40,5 +41,6 @@
 <script src="config.js"></script>
 <script src="store.js"></script>
 <script src="session.js"></script>
+<script src="peta.js"></script>
 <script src="app.js"></script>
 </body></html>

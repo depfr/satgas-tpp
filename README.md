@@ -36,6 +36,15 @@ Akses dijaga oleh `firestore.rules` di server, bukan oleh tampilan website.
 5. Di **Project settings**, tambahkan aplikasi web dan salin konfigurasinya ke `config.js`. Nilai ini bukan rahasia.
 6. Buat akun pertama lewat website dan verifikasi emailnya. Lalu di Firestore, buka koleksi `akun`, pilih dokumen akun itu, dan ubah `peran` menjadi `admin`. Admin berikutnya cukup diatur dari menu **Anggota**.
 
+## Peta
+
+- Batas, nama, dan kode wilayah: [cahyadsn/wilayah_boundaries](https://github.com/cahyadsn/wilayah_boundaries), sesuai Kepmendagri 300.2.2-2430 Tahun 2025, lisensi MIT. Untuk orientasi, bukan rujukan hukum.
+- Penduduk: [Disdukcapil Kota Surabaya, Data Konsolidasi Bersih semester 2 2024](https://disdukcapil.surabaya.go.id/wp-content/uploads/2025/02/2024-SMT-2.pdf).
+- Luas kecamatan: BPS, Kota Surabaya Dalam Angka 2023. Luas kelurahan dihitung dari batas peta.
+- RT dan RW: [Open Data Kota Surabaya 2025](https://ckan.surabaya.go.id/dataset/6d901a32-d713-4cf8-8c33-c557176bd9c6/resource/a04bacc5-b8b8-462d-83cc-c74129e2bfb1).
+- Peta dasar: OpenStreetMap, EOxCloudless 2025 (Sentinel-2, CC BY-NC-SA 4.0, hanya untuk pemakaian nonkomersial), OpenTopoMap, dan Humanitarian OSM. Jangan mengunduh petanya secara massal; itu dilarang oleh penyedianya.
+- GPS hanya dibaca saat tombolnya ditekan. Yang disimpan hanya titik kegiatan, bukan posisi anggota.
+
 ## Aturan data
 
 - Jangan memasukkan berkas cadangan, ekspor CSV, atau foto kegiatan ke repository.
@@ -48,8 +57,10 @@ Akses dijaga oleh `firestore.rules` di server, bukan oleh tampilan website.
 | `index.html` | Kerangka halaman |
 | `style.css` | Tampilan. Lima warna palet ada di baris paling atas |
 | `app.js` | Menu, formulir, dan laporan |
+| `peta.js` | Peta, GPS, dan pemilih titik lokasi |
+| `wilayah.js` | Batas dan data 31 kecamatan serta 153 kelurahan Kota Surabaya |
 | `store.js` | Penyimpanan di perangkat, cadangan, dan penggabungan data |
 | `session.js` | Login, persetujuan akun, dan database bersama |
 | `config.js` | Konfigurasi Firebase |
 | `firestore.rules` | Aturan akses database |
-| `vendor/` | Firebase JS SDK 13.5.1 (Apache-2.0) |
+| `vendor/` | Firebase JS SDK 13.5.1 (Apache-2.0), Leaflet 1.9.4 (BSD-2-Clause), lisensi data wilayah |
