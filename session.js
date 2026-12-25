@@ -4,7 +4,9 @@
 const session = (() => {
   const ROLES = [['menunggu', 'Menunggu persetujuan'], ['pembaca', 'Pembaca'], ['anggota', 'Anggota'], ['admin', 'Admin'], ['ditolak', 'Ditolak']];
   const ACTIVE = ['pembaca', 'anggota', 'admin'];
-  const SHARED = ['kegiatan', 'tugas', 'aspirasi', 'anggota'];
+  const SHARED = ['kegiatan', 'tugas', 'aspirasi', 'anggota', 'foto'];
+  // Dokumen Firestore paling besar 1 MiB, jadi berkas disimpan dalam beberapa bagian.
+  const PART = 900 * 1024, MAX_PARTS = 6;
   const ID = /^[A-Za-z0-9_.-]{3,30}$/;
   const MIN = 10;
   const el = id => document.getElementById(id);
@@ -103,14 +105,54 @@ const session = (() => {
         onSnapshot: (fn, bad) => r.onSnapshot(s => { if (path === 'atur/tim') team = s.exists ? s.data() : null; fn({ exists: s.exists, data: () => s.data() }); }, bad)
       };
     };
+    // ---------- Foto dan PDF bersama ----------
+    const urls = new Map(), parts = new Map(), loading = new Map();
+    const part = (id, n) => fs.doc(`berkas/${id}_${n}`);
+    const keep = (id, blob) => { urls.set(id, URL.createObjectURL(blob)); return urls.get(id); };
+    const removeFile = (id, n) => Promise.all(Array.from({ length: n }, (_, i) => part(id, i).delete()));
+    const sendFile = async (id, blob) => {
+      const bytes = new Uint8Array(await blob.arrayBuffer()), n = Math.ceil(bytes.length / PART);
+      if (!n || n > MAX_PARTS) throw Object.assign(new Error('Berkas terlalu besar. Batasnya 5 MB per berkas.'), { code: 'unsupported_type' });
+      let i = 0;
+      try {
+        for (; i < n; i++) await part(id, i).set({ tipe: blob.type, oleh: user.uid, isi: firebase.firestore.Blob.fromUint8Array(bytes.slice(i * PART, (i + 1) * PART)) });
+      } catch (e) { removeFile(id, i).catch(() => {}); throw e; }
+      parts.set(id, n);
+      return n;
+    };
+    const getFile = async (id, n) => {
+      const list = await Promise.all(Array.from({ length: n }, (_, i) => part(id, i).get()));
+      if (list.some(s => !s.exists)) throw Object.assign(new Error('not_found'), { code: 'not_found' });
+      return new Blob(list.map(s => s.data().isi.toUint8Array()), { type: list[0].data().tipe });
+    };
+    const assets = {
+      url: id => urls.get(id) || '',
+      load(id, n) {
+        if (urls.has(id)) return Promise.resolve(urls.get(id));
+        if (!loading.has(id)) loading.set(id, getFile(id, n).then(b => keep(id, b)).finally(() => loading.delete(id)));
+        return loading.get(id);
+      },
+      blob: getFile,
+      async upload(blob) { const id = store.newId(); await sendFile(id, blob); keep(id, blob); return { id }; },
+      async delete(id) {
+        await removeFile(id, parts.get(id) || MAX_PARTS);
+        if (urls.has(id)) { URL.revokeObjectURL(urls.get(id)); urls.delete(id); }
+      }
+    };
     const db = {
-      doc: path => path.startsWith('foto/') ? store.db.doc(path) : doc(path),
+      doc,
       collection(name) {
-        if (name === 'foto') return store.db.collection(name);
         return {
+          // Hanya dipakai untuk foto: catat pengunggah dan jumlah bagian berkasnya.
+          async add(data) {
+            const n = parts.get(data.asset);
+            try { return await fs.collection(name).add({ ...data, bagian: n, oleh: user.uid }); }
+            catch (e) { removeFile(data.asset, n).catch(() => {}); throw e; }
+          },
           doc: () => doc(name + '/' + fs.collection(name).doc().id),
           onSnapshot: (fn, bad) => fs.collection(name).onSnapshot(s => {
             cache[name] = new Map(s.docs.map(d => [d.id, d.data()]));
+            if (name === 'foto') cache.foto.forEach(f => parts.set(f.asset, f.bagian));
             fn({ docs: s.docs.map(d => ({ id: d.id, data: () => d.data() })) });
           }, bad)
         };
@@ -119,8 +161,9 @@ const session = (() => {
     const current = path => { const [c, id] = path.split('/'); return path === 'atur/tim' ? team : cache[c]?.get(id); };
     const stamp = d => d.diubah || d.dibuat || 0;
     // Penghapusan dari berkas cadangan sengaja tidak diterapkan ke data bersama.
+    const isPhoto = r => r.path.startsWith('foto/');
     const push = async records => {
-      const list = records.filter(r => !r.hapus && !r.path.startsWith('foto/') && (!current(r.path) || stamp(r.data) > stamp(current(r.path))));
+      const list = records.filter(r => !r.hapus && !isPhoto(r) && (!current(r.path) || stamp(r.data) > stamp(current(r.path))));
       for (let i = 0; i < list.length; i += 400) {
         const b = fs.batch();
         list.slice(i, i + 400).forEach(r => b.set(fs.doc(r.path), r.data));
@@ -128,25 +171,49 @@ const session = (() => {
       }
       return list.length;
     };
-    const isPhoto = r => r.path.startsWith('foto/');
+    // Foto baru diunggah beserta berkasnya; foto yang sudah ada hanya diperbarui keterangannya.
+    const pushPhotos = async (records, file) => {
+      let count = 0;
+      for (const { path, data } of records.filter(r => !r.hapus && isPhoto(r))) {
+        const old = current(path);
+        if (old) {
+          if (stamp(data) <= stamp(old)) continue;
+          await fs.doc(path).update({ ket: data.ket || '', kegiatan: data.kegiatan || '', diubah: stamp(data) });
+        } else {
+          const blob = await file(data.asset);
+          if (!blob) continue;
+          const bagian = await sendFile(data.asset, blob);
+          await fs.doc(path).set({ ...data, bagian, oleh: user.uid });
+        }
+        count++;
+      }
+      return count;
+    };
+    const old = () => store.records().filter(r => !r.hapus && !current(r.path));
     return {
-      db, assets: store.assets, downloads: store.downloads, shared: true, role, name: user.displayName || user.email, signOut,
+      db, assets, downloads: store.downloads, shared: true, uid: user.uid, role, name: user.displayName || user.email, signOut,
       roles: ROLES,
       accounts: role === 'admin' ? {
         self: user.uid,
         onSnapshot: (fn, bad) => fs.collection('akun').onSnapshot(s => fn(s.docs.map(d => ({ ...d.data(), id: d.id }))), bad),
         setRole: (uid, peran) => fs.doc('akun/' + uid).update({ peran })
       } : null,
-      oldNotes: () => store.records().filter(r => !r.hapus && !isPhoto(r)).length,
-      moveOld: () => push(store.records()),
-      backup: () => store.pack([
-        ...store.records().filter(isPhoto),
-        ...SHARED.flatMap(c => [...cache[c]].map(([id, data]) => ({ path: c + '/' + id, data }))),
-        ...(team ? [{ path: 'atur/tim', data: team }] : [])
-      ]),
+      oldNotes: () => old().length,
+      moveOld: async () => { const l = old(); return await push(l) + await pushPhotos(l, store.file); },
+      // Cadangan memuat semua foto dan PDF bersama, jadi berkasnya diambil dulu.
+      async backup() {
+        const files = new Map(), queue = [...cache.foto.values()];
+        await Promise.all(Array.from({ length: 4 }, async () => {
+          for (let f; (f = queue.pop());) files.set(f.asset, await getFile(f.asset, f.bagian));
+        }));
+        return store.pack([
+          ...SHARED.flatMap(c => [...cache[c]].map(([id, data]) => ({ path: c + '/' + id, data }))),
+          ...(team ? [{ path: 'atur/tim', data: team }] : [])
+        ], files);
+      },
       async merge(text) {
         const b = store.parse(text);
-        return await push(b.records) + await store.apply(b.records.filter(isPhoto), b.files);
+        return await push(b.records) + await pushPhotos(b.records, id => b.files.get(id));
       }
     };
   }

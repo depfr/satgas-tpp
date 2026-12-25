@@ -86,3 +86,8 @@ form label{display:block;font-weight:600;margin-top:14px;font-size:15px}form sma
 .locked .w>#auth{margin:28px auto 40px;box-shadow:0 20px 60px #0008}
 @media(min-width:900px){.locked .w>#auth{position:absolute;top:50%;right:max(5vw,calc(50vw - 590px));width:430px;margin:0;translate:0 -50%;max-height:calc(100dvh - 32px);overflow:auto}}
 @media(max-width:899px){.locked .scene{left:50%;width:auto;aspect-ratio:1.6;top:auto;bottom:0;height:100%;max-width:none;transform:translateX(-34%)}.locked{background:var(--deep)}}
+.gal .ph{display:block;width:100%;padding:0;margin:0}.gal .ph img{display:block}.gal button.doc{width:100%;margin:0}.big{display:block;max-width:100%;max-height:64dvh;margin:16px auto 0;border-radius:12px}
+.upk{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:16px}.upk label{flex:1 1 260px;max-width:520px;font-weight:600;font-size:15px}
+/* Seluruh baris kegiatan membuka kegiatan itu; tombolnya tetap di atas area tautan. */
+.kli{position:relative}.kli a::after{content:"";position:absolute;inset:0}.kli:hover a{text-decoration:underline}.kli a:focus-visible{outline:0}.kli a:focus-visible::after{outline:3px solid var(--teal);outline-offset:2px;border-radius:8px}
+.act{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;width:fit-content}.act .b{min-height:40px;padding:6px 14px;font-size:15px}

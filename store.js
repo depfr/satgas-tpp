@@ -1,4 +1,4 @@
-// Penyimpanan di browser (IndexedDB). Dipakai penuh tanpa login, dan untuk foto saat login aktif.
+// Penyimpanan di browser (IndexedDB). Dipakai saat website berjalan tanpa login.
 const store = (() => {
   const COLLECTIONS = ['kegiatan', 'tugas', 'aspirasi', 'foto', 'anggota'];
   const FILE_TYPES = ['image/jpeg', 'application/pdf'];
@@ -96,6 +96,8 @@ const store = (() => {
     }
   };
 
+  const file = id => request(idb.transaction('files').objectStore('files').get(id));
+
   const downloads = {
     async save({ filename, data }) {
       const a = document.createElement('a'), u = URL.createObjectURL(data);
@@ -112,16 +114,19 @@ const store = (() => {
   });
   const fromBase64 = ({ type, isi }) => new Blob([Uint8Array.from(atob(isi), c => c.charCodeAt(0))], { type });
 
-  async function pack(records) {
+  const allFiles = async () => {
     const t = idb.transaction('files').objectStore('files');
     const [ids, blobs] = await Promise.all([request(t.getAllKeys()), request(t.getAll())]);
+    return new Map(ids.map((id, i) => [id, blobs[i]]));
+  };
+  async function pack(records, files) {
     const berkas = {};
-    for (let i = 0; i < ids.length; i++) berkas[ids[i]] = { type: blobs[i].type, isi: await toBase64(blobs[i]) };
+    for (const [id, blob] of files) berkas[id] = { type: blob.type, isi: await toBase64(blob) };
     return new Blob([JSON.stringify({ format: 'satgas-tpp', versi: 1, catatan: records, berkas })], { type: 'application/json' });
   }
 
   const records = () => [...docs.values()];
-  const backup = async () => { await load(); return pack(records()); };
+  const backup = async () => { await load(); return pack(records(), await allFiles()); };
 
   // Seluruh isi berkas diperiksa sebelum ada yang ditulis.
   function parse(text) {
@@ -173,5 +178,5 @@ const store = (() => {
     if (channel) channel.onmessage = () => load().then(notify);
   }
 
-  return { open, db: { doc, collection }, assets, downloads, records, pack, parse, apply, backup, merge };
+  return { open, db: { doc, collection }, assets, file, newId, downloads, records, pack, parse, apply, backup, merge };
 })();

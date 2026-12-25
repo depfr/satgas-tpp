@@ -34,6 +34,32 @@ service cloud.firestore {
       allow delete: if koleksi in ['kegiatan', 'tugas', 'aspirasi', 'anggota'] && peran(['admin']);
     }
 
+    // Keterangan foto dan PDF. Pengunggah tercatat, dan hanya dia atau admin yang bisa menghapus.
+    match /foto/{id} {
+      allow read: if peran(['pembaca', 'anggota', 'admin']);
+      allow create: if peran(['anggota', 'admin'])
+        && request.resource.data.oleh == request.auth.uid
+        && request.resource.data.asset is string
+        && request.resource.data.bagian is int
+        && request.resource.data.bagian >= 1 && request.resource.data.bagian <= 6;
+      allow update: if peran(['anggota', 'admin'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ket', 'kegiatan', 'diubah']);
+      allow delete: if peran(['admin']) || (peran(['anggota']) && resource.data.oleh == request.auth.uid);
+    }
+
+    // Isi foto dan PDF, dipecah menjadi paling banyak 6 bagian.
+    match /berkas/{id} {
+      allow get: if peran(['pembaca', 'anggota', 'admin']);
+      allow create: if peran(['anggota', 'admin'])
+        && id.matches('^[a-f0-9]{24}_[0-5]$')
+        && request.resource.data.keys().hasOnly(['tipe', 'oleh', 'isi'])
+        && request.resource.data.oleh == request.auth.uid
+        && request.resource.data.tipe in ['image/jpeg', 'application/pdf']
+        && request.resource.data.isi is bytes
+        && request.resource.data.isi.size() <= 921600;
+      allow delete: if peran(['admin']) || (peran(['anggota']) && resource.data.oleh == request.auth.uid);
+    }
+
     match /atur/tim {
       allow read: if peran(['pembaca', 'anggota', 'admin']);
       allow write: if peran(['anggota', 'admin']);

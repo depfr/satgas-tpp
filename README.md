@@ -11,7 +11,7 @@ Tidak perlu instalasi atau proses build. Unduh folder ini, lalu buka `index.html
 Website berjalan dalam dua mode, tergantung isi `config.js`:
 
 - **Tanpa Firebase** (`config.js` berisi `null`): tidak ada login. Data tersimpan di browser perangkat masing-masing dan bisa disatukan lewat berkas cadangan di menu **Laporan**.
-- **Dengan Firebase** (keadaan sekarang): anggota harus login dan catatan tersimpan di database bersama. Foto dan PDF tetap di perangkat yang mengunggahnya.
+- **Dengan Firebase** (keadaan sekarang): anggota harus login dan catatan tersimpan di database bersama. Foto diperkecil dan disimpan bersama PDF (paling besar 5 MB) di koleksi `berkas`, jadi semua anggota yang disetujui bisa melihatnya. Kuota gratis Firestore: 1 GiB data tersimpan, 50.000 pembacaan per hari, dan 10 GiB unduhan per bulan.
 
 Browser bisa menghapus data perangkat jika situs lama tidak dibuka, jadi unduh cadangan secara rutin.
 
