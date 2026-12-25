@@ -91,3 +91,5 @@ form label{display:block;font-weight:600;margin-top:14px;font-size:15px}form sma
 /* Seluruh baris kegiatan membuka kegiatan itu; tombolnya tetap di atas area tautan. */
 .kli{position:relative}.kli a::after{content:"";position:absolute;inset:0}.kli:hover a{text-decoration:underline}.kli a:focus-visible{outline:0}.kli a:focus-visible::after{outline:3px solid var(--teal);outline-offset:2px;border-radius:8px}
 .act{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;width:fit-content}.act .b{min-height:40px;padding:6px 14px;font-size:15px}
+/* Dialog daftar persiapan */
+.pr{display:flex;gap:8px;margin-top:10px}.pr textarea{flex:1;min-width:0;min-height:0;resize:none;field-sizing:content}.pr .b{flex:none;align-self:flex-start}
