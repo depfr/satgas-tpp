@@ -99,3 +99,5 @@ const ok=k=>{got.add(k);if(got.size===6){note('');ready=true}render()};
 Object.keys(D).forEach(c=>db.collection(c).onSnapshot(s=>{D[c]=s.docs.map(d=>({...d.data(),id:d.id}));ok(c)},bad));db.doc('atur/tim').onSnapshot(s=>{tim=s.exists?{...s.data()}:{};ok('tim')},bad);src.accounts?.onSnapshot(l=>{akun=l;render()},bad)};
 start();
 }
+// Font dimuat belakangan supaya jaringan yang lambat ke Google tidak menahan aplikasi.
+document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'}));
