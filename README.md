@@ -17,7 +17,7 @@ Browser bisa menghapus data perangkat jika situs lama tidak dibuka, jadi unduh c
 
 ## Login anggota
 
-Anggota mendaftar dengan ID, email, dan password. Email dipakai untuk masuk dan untuk tautan lupa password; ID adalah nama yang terlihat oleh tim. Setelah emailnya terverifikasi, akun menunggu persetujuan admin di menu **Anggota**.
+Anggota mendaftar dengan ID, email, dan password. Email dipakai untuk masuk dan untuk tautan lupa password; ID adalah nama yang terlihat oleh tim. Setelah emailnya terverifikasi, akun menunggu persetujuan admin di menu **Tim**.
 
 | Peran | Melihat | Menambah dan mengubah | Menghapus | Mengatur akun |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ Akses dijaga oleh `firestore.rules` di server, bukan oleh tampilan website.
 3. Di **Firestore Database**, buat database dalam mode produksi di lokasi `asia-southeast2` (Jakarta). Lokasi tidak bisa diubah setelah dibuat.
 4. Buka tab **Rules**, ganti isinya dengan isi `firestore.rules`, lalu **Publish**.
 5. Di **Project settings**, tambahkan aplikasi web dan salin konfigurasinya ke `config.js`. Nilai ini bukan rahasia.
-6. Buat akun pertama lewat website dan verifikasi emailnya. Lalu di Firestore, buka koleksi `akun`, pilih dokumen akun itu, dan ubah `peran` menjadi `admin`. Admin berikutnya cukup diatur dari menu **Anggota**.
+6. Buat akun pertama lewat website dan verifikasi emailnya. Lalu di Firestore, buka koleksi `akun`, pilih dokumen akun itu, dan ubah `peran` menjadi `admin`. Admin berikutnya cukup diatur dari menu **Tim**.
 
 ## Peta
 
@@ -56,7 +56,8 @@ Akses dijaga oleh `firestore.rules` di server, bukan oleh tampilan website.
 | Berkas | Isi |
 |---|---|
 | `index.html` | Kerangka halaman |
-| `style.css` | Tampilan. Lima warna palet ada di baris paling atas |
+| `style.css` | Tampilan. Tiga pilihan palet ada di baris paling atas |
+| `vendor/inter.woff2` | Font Inter, lisensi SIL OFL 1.1 (`vendor/LICENSE-inter.txt`) |
 | `app.js` | Menu, formulir, dan laporan |
 | `peta.js` | Peta, GPS, dan pemilih titik lokasi |
 | `wilayah.js` | Batas dan data 31 kecamatan serta 153 kelurahan Kota Surabaya |
