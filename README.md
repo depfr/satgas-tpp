@@ -43,6 +43,7 @@ Akses dijaga oleh `firestore.rules` di server, bukan oleh tampilan website.
 - Luas kecamatan: BPS, Kota Surabaya Dalam Angka 2023. Luas kelurahan dihitung dari batas peta.
 - RT dan RW: [Open Data Kota Surabaya 2025](https://ckan.surabaya.go.id/dataset/6d901a32-d713-4cf8-8c33-c557176bd9c6/resource/a04bacc5-b8b8-462d-83cc-c74129e2bfb1).
 - Peta dasar: OpenStreetMap, EOxCloudless 2025 (Sentinel-2, CC BY-NC-SA 4.0, hanya untuk pemakaian nonkomersial), OpenTopoMap, dan Humanitarian OSM. Jangan mengunduh petanya secara massal; itu dilarang oleh penyedianya.
+- Sebelum GPS dipakai pertama kali di sebuah perangkat, website menjelaskan kegunaannya dan meminta persetujuan, lalu perangkat menampilkan izinnya sendiri. Kalau ditolak, muncul cara menyalakannya di iPhone, Android, dan laptop.
 - GPS hanya dibaca saat tombolnya ditekan. Yang disimpan hanya titik kegiatan, bukan posisi anggota.
 
 ## Aturan data

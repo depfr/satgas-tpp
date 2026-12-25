@@ -94,15 +94,23 @@ const peta = (() => {
   const gps = (onFix, onEnd) => {
     if (!navigator.geolocation) { onEnd('Browser ini tidak mendukung GPS. Pilih titiknya di peta.'); return () => {}; }
     let best = null, done = false;
-    const stop = msg => { if (done) return; done = true; navigator.geolocation.clearWatch(id); clearTimeout(timer); onEnd(msg, best); };
+    const stop = (msg, kode) => { if (done) return; done = true; navigator.geolocation.clearWatch(id); clearTimeout(timer); onEnd(msg, kode); };
     const id = navigator.geolocation.watchPosition(p => {
       if (done) return;
       const a = { lat: p.coords.latitude, lng: p.coords.longitude, akurasi: Math.round(p.coords.accuracy) };
       if (!best || a.akurasi < best.akurasi) { best = a; onFix(a); }
       if (a.akurasi <= 15) stop();
-    }, e => stop(e.code === 1 ? 'Izin lokasi ditolak. Izinkan lokasi untuk situs ini di pengaturan browser, atau pilih titiknya di peta.' : best ? '' : 'Lokasi GPS belum didapat. Coba di tempat terbuka, atau pilih titiknya di peta.'),
+    }, e => e.code === 1 ? stop('', 'ditolak') : best ? stop() : e.code === 2 ? stop('', 'mati') : stop('Lokasi GPS belum didapat. Coba di tempat terbuka, atau pilih titiknya di peta.'),
     { enableHighAccuracy: true, timeout: 14000, maximumAge: 0 });
-    const timer = setTimeout(() => stop(best ? '' : 'Lokasi GPS belum didapat. Coba di tempat terbuka, atau pilih titiknya di peta.'), 15000);
+    let timer;
+    const batasi = ms => { clearTimeout(timer); if (!done) timer = setTimeout(() => stop(best ? '' : 'Lokasi GPS belum didapat. Coba di tempat terbuka, atau pilih titiknya di peta.'), ms); };
+    batasi(15000);
+    // Selama permintaan izin perangkat masih terbuka, batas 15 detik belum berjalan.
+    navigator.permissions?.query({ name: 'geolocation' }).then(s => {
+      if (s.state !== 'prompt') return;
+      batasi(60000);
+      s.onchange = () => batasi(15000);
+    }).catch(() => {});
     return () => stop();
   };
 

@@ -124,3 +124,6 @@ body:not(.locked) .nb{display:none}body:not(.locked) #bar{display:grid;grid-temp
 #bar :is(a,button){position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;color:#fff;background:none;border:0;border-radius:12px;font-size:12px;font-weight:600;text-decoration:none;padding:0}#bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#bar .on{color:var(--gold)}#bar button i{position:absolute;top:6px;right:26%;width:9px;height:9px;border-radius:9px;background:var(--gold)}#bar :focus-visible{outline-color:#fff;outline-offset:-4px}
 body:not(.locked){padding-bottom:calc(64px + env(safe-area-inset-bottom))}body:not(.locked) #toast{bottom:calc(76px + env(safe-area-inset-bottom))}body:not(.home,.locked) :is(#sub,#who){display:none!important}body:not(.home,.locked) .hero .w{padding-block:14px}body:not(.home,.locked) h1{font-size:20px}main{padding-top:18px}}
 @media(max-width:760px){.vpeta #tools{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}.vpeta #v>.row:first-child{display:none}.ptk{margin:8px 0 12px;gap:8px 10px}.ptk label{font-size:13px}}
+/* Izin GPS */
+.cara{margin:10px 0 0;padding-left:22px}.cara li{margin-top:6px}
+#izin:focus{outline:0}#izin details{margin-top:12px}
