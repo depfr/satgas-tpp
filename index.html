@@ -4,19 +4,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="description" content="Papan kerja tim satgas: jadwal, notulensi, dokumentasi, tugas, dan aspirasi warga.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head><body>
 <header><div class="w"><div class="row sb"><div><h1 id="nm">Pantau satgas penatar</h1><p id="sub">Jadwal, notulensi, dokumentasi, dan tindak lanjut tim</p></div>
-<button class="b" data-new="kegiatan" style="border-color:transparent">Tambah kegiatan</button></div>
+<button class="b" data-w data-new="kegiatan" style="border-color:transparent">Tambah kegiatan</button></div>
+<div id="who" hidden><span id="uid"></span><button data-out>Keluar</button></div>
 <nav id="nav" aria-label="Bagian"></nav></div></header>
 <div class="w"><p id="note" role="status">Memuat data tim…</p>
+<section id="auth" aria-label="Login anggota" hidden></section>
 <main><div id="tools" hidden><input id="q" type="search" placeholder="Cari" aria-label="Cari"><select id="flt" aria-label="Saring status"></select></div><div id="v"></div></main></div>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><form id="fm"></form></dialog>
 <div id="toast" role="status" hidden></div>
 <input id="up" type="file" accept="image/*,application/pdf" multiple hidden>
 <input id="imp" type="file" accept="application/json,.json" hidden>
+<script src="config.js"></script>
 <script src="store.js"></script>
+<script src="session.js"></script>
 <script src="app.js"></script>
 </body></html>

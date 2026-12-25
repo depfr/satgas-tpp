@@ -12,7 +12,7 @@ textarea{min-height:96px;resize:vertical}
 .w{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sb{justify-content:space-between}
 .mut{color:var(--mut);font-size:14px}.warn{color:var(--warn);font-weight:600}
-[hidden]{display:none!important}
+[hidden],body.ro [data-w],body.nodel [data-del]:not([data-del=foto]),body.locked :is([data-w],#nav,#note,main){display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 header{background:var(--red);color:#fff;padding-top:26px}
 header h1{font-size:clamp(28px,4.4vw,42px);font-weight:800}
@@ -50,6 +50,9 @@ main{padding-block:28px 72px}
 .ev{position:relative;z-index:1;font-size:13px;font-weight:600;line-height:1.35;color:var(--ink);text-decoration:none;background:var(--pan);border-left:4px solid var(--c);border-radius:4px;padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cd.on .ev{background:var(--bg)}.more{font-size:13px;font-weight:600;color:var(--mut);padding-left:6px}
 .gh{margin-top:22px}
 @media(max-width:760px){.cd{min-height:56px;padding:3px;flex-flow:row wrap;justify-content:center;align-content:flex-start}.cd button{flex:0 0 100%;text-align:center}.ev{width:9px;height:9px;padding:0;border:0;border-radius:9px;background:var(--c)!important;font-size:0;pointer-events:none}.more{font-size:13px;line-height:9px;padding:0}}
+#who{font-size:14px;display:flex;gap:4px 14px;align-items:center;flex-wrap:wrap}#who button{background:none;border:0;color:#fff;text-decoration:underline;min-height:44px;padding:0}
+body.locked header{padding-bottom:26px}#auth{max-width:440px;margin:36px auto 72px}#auth p{margin-top:8px}#auth .row{margin-top:18px}#auth form .p{width:100%;margin-top:22px}#auth .lk{margin-right:0}#a-msg{font-weight:600}
+.pw{position:relative}.pw input{padding-right:76px}.pw .lk{position:absolute;right:12px;top:0;padding:0}
 .sec{margin-top:34px}.pre{white-space:pre-wrap;overflow-wrap:anywhere}dl{margin:12px 0 0}dt{font-weight:700;margin-top:14px}dd{margin:2px 0 0}
 dialog{width:min(640px,calc(100vw - 24px));max-height:92dvh;border:0;border-radius:12px;padding:24px;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#2008}
 form label{display:block;font-weight:600;margin-top:14px;font-size:15px}form small{display:block;font-weight:400;color:var(--mut);font-size:14px}form .row{margin-top:22px}

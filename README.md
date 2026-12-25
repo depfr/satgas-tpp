@@ -8,13 +8,33 @@ Tidak perlu instalasi atau proses build. Unduh folder ini, lalu buka `index.html
 
 ## Penyimpanan data
 
-Data tersimpan di browser perangkat masing-masing (IndexedDB). Belum ada server, sehingga:
+Website berjalan dalam dua mode, tergantung isi `config.js`:
 
-- Data tidak otomatis muncul di perangkat anggota lain.
-- Menghapus data situs di browser akan menghapus catatan. Browser juga bisa menghapusnya jika situs lama tidak dibuka.
-- Belum ada login. Siapa pun yang memakai browser yang sama bisa membuka datanya.
+- **Tanpa Firebase** (`null`, bawaan): tidak ada login. Data tersimpan di browser perangkat masing-masing dan bisa disatukan lewat berkas cadangan di menu **Laporan**.
+- **Dengan Firebase**: anggota harus login dan catatan tersimpan di database bersama. Foto dan PDF tetap di perangkat yang mengunggahnya.
 
-Di menu **Laporan** ada tombol untuk mengunduh cadangan dan menggabungkan cadangan dari anggota lain. Jika catatan yang sama diubah di dua perangkat, versi dengan waktu ubah terakhir yang dipakai. Penghapusan ikut digabungkan.
+Browser bisa menghapus data perangkat jika situs lama tidak dibuka, jadi unduh cadangan secara rutin.
+
+## Login anggota
+
+Anggota mendaftar dengan ID, email, dan password. Email dipakai untuk masuk dan untuk tautan lupa password; ID adalah nama yang terlihat oleh tim. Setelah emailnya terverifikasi, akun menunggu persetujuan admin di menu **Anggota**.
+
+| Peran | Melihat | Menambah dan mengubah | Menghapus | Mengatur akun |
+|---|---|---|---|---|
+| Admin | Ya | Ya | Ya | Ya |
+| Anggota | Ya | Ya | Tidak | Tidak |
+| Pembaca | Ya | Tidak | Tidak | Tidak |
+
+Akses dijaga oleh `firestore.rules` di server, bukan oleh tampilan website.
+
+### Menyiapkan Firebase
+
+1. Buat proyek di [Firebase Console](https://console.firebase.google.com/).
+2. Di **Authentication**, aktifkan **Email/Password**. Di pengaturan password policy, wajibkan minimal 10 karakter.
+3. Di **Firestore Database**, buat database dalam mode produksi di lokasi `asia-southeast2` (Jakarta). Lokasi tidak bisa diubah setelah dibuat.
+4. Buka tab **Rules**, ganti isinya dengan isi `firestore.rules`, lalu **Publish**.
+5. Di **Project settings**, tambahkan aplikasi web dan salin konfigurasinya ke `config.js`. Nilai ini bukan rahasia.
+6. Buat akun pertama lewat website dan verifikasi emailnya. Lalu di Firestore, buka koleksi `akun`, pilih dokumen akun itu, dan ubah `peran` menjadi `admin`. Admin berikutnya cukup diatur dari menu **Anggota**.
 
 ## Aturan data
 
@@ -28,6 +48,8 @@ Di menu **Laporan** ada tombol untuk mengunduh cadangan dan menggabungkan cadang
 | `index.html` | Kerangka halaman |
 | `style.css` | Tampilan |
 | `app.js` | Menu, formulir, dan laporan |
-| `store.js` | Penyimpanan, cadangan, dan penggabungan data |
-
-Untuk beralih ke database bersama, ganti `store.js` dengan versi yang menyediakan fungsi yang sama.
+| `store.js` | Penyimpanan di perangkat, cadangan, dan penggabungan data |
+| `session.js` | Login, persetujuan akun, dan database bersama |
+| `config.js` | Konfigurasi Firebase |
+| `firestore.rules` | Aturan akses database |
+| `vendor/` | Firebase JS SDK 13.5.1 (Apache-2.0) |

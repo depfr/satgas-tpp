@@ -1,5 +1,4 @@
-// Penyimpanan di browser (IndexedDB). app.js hanya memakai objek `store`,
-// jadi berkas ini bisa diganti dengan backend bersama tanpa mengubah tampilan.
+// Penyimpanan di browser (IndexedDB). Dipakai penuh tanpa login, dan untuk foto saat login aktif.
 const store = (() => {
   const COLLECTIONS = ['kegiatan', 'tugas', 'aspirasi', 'foto', 'anggota'];
   const FILE_TYPES = ['image/jpeg', 'application/pdf'];
@@ -113,17 +112,19 @@ const store = (() => {
   });
   const fromBase64 = ({ type, isi }) => new Blob([Uint8Array.from(atob(isi), c => c.charCodeAt(0))], { type });
 
-  async function backup() {
-    await load();
+  async function pack(records) {
     const t = idb.transaction('files').objectStore('files');
     const [ids, blobs] = await Promise.all([request(t.getAllKeys()), request(t.getAll())]);
     const berkas = {};
     for (let i = 0; i < ids.length; i++) berkas[ids[i]] = { type: blobs[i].type, isi: await toBase64(blobs[i]) };
-    return new Blob([JSON.stringify({ format: 'satgas-tpp', versi: 1, catatan: [...docs.values()], berkas })], { type: 'application/json' });
+    return new Blob([JSON.stringify({ format: 'satgas-tpp', versi: 1, catatan: records, berkas })], { type: 'application/json' });
   }
 
+  const records = () => [...docs.values()];
+  const backup = async () => { await load(); return pack(records()); };
+
   // Seluruh isi berkas diperiksa sebelum ada yang ditulis.
-  async function merge(text) {
+  function parse(text) {
     let b;
     const files = new Map();
     try {
@@ -142,9 +143,12 @@ const store = (() => {
         files.set(id, fromBase64(f));
       }
     } catch { throw fail('bad_file'); }
+    return { records: b.catatan, files };
+  }
 
+  async function apply(list, files) {
     await load();
-    const newer = b.catatan.filter(r => { const old = docs.get(r.path); return !old || stamp(r) > stamp(old); });
+    const newer = list.filter(r => { const old = docs.get(r.path); return !old || stamp(r) > stamp(old); });
     await transact((d, f) => {
       for (const r of newer) {
         d.put(r.hapus ? { path: r.path, data: {}, hapus: r.hapus } : { path: r.path, data: r.data });
@@ -158,6 +162,8 @@ const store = (() => {
     return newer.length;
   }
 
+  const merge = async text => { const b = parse(text); return apply(b.records, b.files); };
+
   async function open() {
     const r = indexedDB.open('satgas-tpp', 1);
     r.onupgradeneeded = () => { r.result.createObjectStore('docs', { keyPath: 'path' }); r.result.createObjectStore('files'); };
@@ -167,5 +173,5 @@ const store = (() => {
     if (channel) channel.onmessage = () => load().then(notify);
   }
 
-  return { open, db: { doc, collection }, assets, downloads, backup, merge };
+  return { open, db: { doc, collection }, assets, downloads, records, pack, parse, apply, backup, merge };
 })();

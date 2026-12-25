@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function masuk() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    // Akun tanpa dokumen atau belum disetujui tidak punya peran, sehingga semua akses ditolak.
+    function peran(daftar) {
+      return masuk() && get(/databases/$(database)/documents/akun/$(request.auth.uid)).data.peran in daftar;
+    }
+
+    match /akun/{uid} {
+      allow get: if masuk() && (request.auth.uid == uid || peran(['admin']));
+      allow list: if peran(['admin']);
+      // Pendaftar hanya bisa membuat akunnya sendiri dengan status menunggu.
+      allow create: if masuk() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nama', 'email', 'peran', 'dibuat'])
+        && request.resource.data.keys().hasAll(['nama', 'email', 'peran', 'dibuat'])
+        && request.resource.data.nama is string
+        && request.resource.data.nama.matches('^[A-Za-z0-9_.-]{3,30}$')
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.peran == 'menunggu'
+        && request.resource.data.dibuat is number;
+      // Admin mengatur peran orang lain, bukan perannya sendiri.
+      allow update: if peran(['admin']) && request.auth.uid != uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['peran'])
+        && request.resource.data.peran in ['menunggu', 'pembaca', 'anggota', 'admin', 'ditolak'];
+      allow delete: if false;
+    }
+
+    match /{koleksi}/{id} {
+      allow read: if koleksi in ['kegiatan', 'tugas', 'aspirasi', 'anggota'] && peran(['pembaca', 'anggota', 'admin']);
+      allow create, update: if koleksi in ['kegiatan', 'tugas', 'aspirasi', 'anggota'] && peran(['anggota', 'admin']);
+      allow delete: if koleksi in ['kegiatan', 'tugas', 'aspirasi', 'anggota'] && peran(['admin']);
+    }
+
+    match /atur/tim {
+      allow read: if peran(['pembaca', 'anggota', 'admin']);
+      allow write: if peran(['anggota', 'admin']);
+    }
+  }
+}
