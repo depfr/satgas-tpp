@@ -1,6 +1,6 @@
 # Papan kerja Satgas TPP
 
-Website untuk memantau kegiatan tim: jadwal, daftar persiapan, notulensi, dokumentasi, tugas, aspirasi warga, dan laporan siap salin untuk WhatsApp.
+Website untuk memantau kegiatan tim: kalender, jadwal, daftar persiapan, notulensi, dokumentasi, tugas, aspirasi warga, dan laporan siap salin untuk WhatsApp.
 
 ## Menjalankan
 
