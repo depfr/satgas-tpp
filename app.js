@@ -90,7 +90,7 @@ else if(d.del){const c=d.del,id=d.id,o=by(c,id);if(!o)return;ask('Hapus '+(c==='
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.role)src.accounts.setRole(d.role,t.value).then(()=>toast('Peran diperbarui'),e=>{err(e);render()});else if(t.id==='stk')upd('kegiatan',cur,{status:t.value});else if(d.ck)upd('kegiatan',cur,{cek:{[d.ck]:t.checked}});else if(d.tick)upd('tugas',d.tick,{status:t.checked?'selesai':'jalan'});else if(t.id==='ra'||t.id==='rb'){rng[t.id==='ra'?'a':'b']=t.value;$('rp').textContent=rekap()}else if(t.id==='flt')render()});
 $('q').oninput=()=>render();addEventListener('hashchange',()=>{route();render();scrollTo(0,0)});
 const note=m=>{$('note').hidden=!m;$('note').textContent=m||''};
-const start=async()=>{route();try{await store.open()}catch{note('Browser ini tidak mengizinkan penyimpanan data. Matikan mode penyamaran atau pakai browser lain.');return}
+const start=async()=>{route();try{await store.open()}catch{document.body.classList.remove('locked');note('Browser ini tidak mengizinkan penyimpanan data. Matikan mode penyamaran atau pakai browser lain.');return}
 try{src=await session.start(store)}catch{document.body.classList.remove('locked');note('Halaman login belum bisa dimuat. Periksa koneksi, lalu muat ulang.');return}
 db=src.db;assets=src.assets;dl=src.downloads;
 if(src.shared){$('who').hidden=false;$('uid').textContent=src.name;if(src.role==='pembaca')document.body.classList.add('ro');if(src.role!=='admin')document.body.classList.add('nodel')}

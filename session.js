@@ -153,7 +153,7 @@ const session = (() => {
 
   async function start(store) {
     const config = window.SATGAS_FIREBASE;
-    if (!config) return { ...store, shared: false };
+    if (!config) { document.body.classList.remove('locked'); return { ...store, shared: false }; }
     document.body.classList.add('locked');
     for (const f of ['app', 'auth', 'firestore']) await script(`vendor/firebase-${f}-compat.js`);
     firebase.initializeApp(config);
