@@ -114,6 +114,9 @@ const peta = (() => {
     return () => stop();
   };
 
+  // Animasi zoom dihentikan dulu, supaya Leaflet tidak menyentuh peta yang sudah ditutup.
+  const lepas = map => { map.stop(); map._animatingZoom = false; map.remove(); };
+
   // ---------- Halaman peta ----------
   let ingat = null;
   const layar = (el, { pilih, mulai }) => {
@@ -160,7 +163,7 @@ const peta = (() => {
         }, onEnd);
       },
       ukur: () => map.invalidateSize(),
-      buang() { henti(); map.remove(); }
+      buang() { henti(); lepas(map); }
     };
   };
 
@@ -189,7 +192,7 @@ const peta = (() => {
           set({ lat: +a.lat.toFixed(6), lng: +a.lng.toFixed(6), titik: 'gps', akurasi: a.akurasi });
         }, onEnd);
       },
-      buang() { henti(); map.remove(); }
+      buang() { henti(); lepas(map); }
     };
   };
 
